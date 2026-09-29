@@ -218,6 +218,10 @@ GROW: A Row-Stationary Sparse-Dense GEMM Accelerator for Memory-Efficient Graph 
 
 SCNN: An Accelerator for Compressed-sparse Convolutional Neural Networks, Parashar et al., ISCA-2017
 
+## 2026 Fall 
 
+DiTPA: A DiT-based Action Planner Accelerator Exploiting Action-Denoising-Multimodality Redundancy for Embodied Artificial Intelligence
+
+Patterns behind Chaos: Forecasting Data Movement for Efficient Large-Scale MoE LLM Inference
 
 

@@ -1,6 +1,6 @@
 ---
 title: PhaseWeave: Phase-Aware Execution on Heterogeneous Chiplet Architectures for Datacenters
-ref: ISCA2025
+ref: ISCA2026
 date : 2026-11-09
 PI : Jovan Stojkovic
 level: review
@@ -13,6 +13,8 @@ status: draft
 3. Profile how these metrics(IPC/LLCmiss/IO/Syscalls) differ, across 3 sources mentioned, across hardware variables(sensitivity analysis)
 4. Define the baseline CPUs that can composed and sclae to multi-chiplet system. (4 base types)
 5. Then, how to predict thread's next epoch's beneficial chiplets, which objective should be prioritized during next 1 epoch execution? 
+6. Examine multiple algorithms, and when we decide, we should justift its selection. (why the other is suboptimal)
+
 
 
 
@@ -69,9 +71,14 @@ As a result, hardware resources are underutilized (compute demand < memory/netwo
 
 ### 2. Cache Coherence
 - Two level MESI protocol, maintains intra-chiplet directory and inter-chiplet directory 
-**MESI protocol** 
+**MESI protocol** modified/exclusive/shared/invalid
 
-### 3. Phase Prediction Module  
+
+
+
+## 3.3. Phase-aware execution framework 
+
+### 3.3.1. Hardware-based phase predictor
 - to predict next best chiplet to execute current thread. 
 - determination of duration of single epoch is trade-off between execution granularity and migration overhead.
 
@@ -81,16 +88,15 @@ Cons: sending the context of thread
 Pros: reducing workload-hardware mismatch, reducing underutilization/under-provisoning (if their prediction is correct.) (100micro was best!) 
 
 **Random Forest** was the Pareto dominates others in Accuracy-Hardware resource grid.
-
-
-
-
-
-## 3.3. Phase-aware execution framework 
-
-### 3.3.1. Hardware-based phase predictor
+- and this is implemented using Decision Storage storing internal node and leaves of Random Forest.
+- decision is pointer-traicing until leaf node.
+-> negligible in cost(energy&area) & not in critical path on application(latency)
 
 ### 3.3.2. Benefit-aware migration algorithm
+Migration should be decided carefully, bacause if we migrate into heavily loaded chiplet, resulting in queuing delay.
+- OS is responsible for thread scheduling, and based on prediction result from Phase predictor, OS see recommendation through dedicated MSR, using algorithm, determine migration. 
+
+
 
 
 
@@ -104,6 +110,5 @@ Pros: reducing workload-hardware mismatch, reducing underutilization/under-provi
 - In real datacenter, they internally have inter-node heterogenity. Is this always better to exploit heterogeneity at inter-chiplet level? (not intra-core level or inter-node level?)
 
 - Phase "prediction" unit seems to be trained to categorize phase, not predict next phase.
-
 
 
